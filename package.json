@@ -1,0 +1,38 @@
+{
+  "name": "expense-cal",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@expense-cal/api run dev",
+    "dev:web": "npm --workspace=@expense-cal/app-web run dev",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "build:shared": "npm --workspace=@expense-cal/shared run build",
+    "build:api": "npm --workspace=@expense-cal/api run build",
+    "build:web": "npm --workspace=@expense-cal/app-web run build",
+    "test": "npm --workspace=@expense-cal/shared run test && npm --workspace=@expense-cal/api run test && npm --workspace=@expense-cal/app-web run test",
+    "test:shared": "npm --workspace=@expense-cal/shared run test",
+    "test:api": "npm --workspace=@expense-cal/api run test",
+    "test:web": "npm --workspace=@expense-cal/app-web run test",
+    "typecheck": "npm run build:shared && npm --workspace=@expense-cal/api run typecheck && npm --workspace=@expense-cal/app-web run typecheck",
+    "agent:lint": "npm run typecheck",
+    "agent:fix": "prettier --write \"apps/**/*.{ts,tsx}\" \"libs/**/*.ts\" && npm run typecheck",
+    "db:migrate": "npm --workspace=@expense-cal/api run db:migrate",
+    "db:revert": "npm --workspace=@expense-cal/api run db:revert",
+    "db:backup": "docker exec expense-cal-postgres pg_dump -U expensecal expensecal > expensecal-backup.sql",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "nx": "^21.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

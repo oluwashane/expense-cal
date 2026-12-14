@@ -1,0 +1,166 @@
+export enum AccountType {
+  BANK = 'BANK',
+  CASH_WALLET = 'CASH_WALLET',
+  CREDIT_CARD = 'CREDIT_CARD',
+  INVESTMENT = 'INVESTMENT',
+  GOAL_SINKING_FUND = 'GOAL_SINKING_FUND',
+  INCOME_SOURCE = 'INCOME_SOURCE',
+  EXPENSE_CATEGORY = 'EXPENSE_CATEGORY',
+  EQUITY_OPENING = 'EQUITY_OPENING',
+}
+
+export enum NormalBalance {
+  DEBIT = 'DEBIT',
+  CREDIT = 'CREDIT',
+}
+
+export enum EntryDirection {
+  DEBIT = 'DEBIT',
+  CREDIT = 'CREDIT',
+}
+
+export enum TransactionStatus {
+  DRAFT = 'DRAFT',
+  POSTED = 'POSTED',
+  RECONCILED = 'RECONCILED',
+  VOIDED = 'VOIDED',
+}
+
+export enum TransactionProvenance {
+  MANUAL = 'MANUAL',
+  AI_TEXT = 'AI_TEXT',
+  VOICE = 'VOICE',
+  RECEIPT_OCR = 'RECEIPT_OCR',
+  ALERT_PARSE = 'ALERT_PARSE',
+  REVERSAL = 'REVERSAL',
+  RECONCILIATION = 'RECONCILIATION',
+}
+
+export enum LifeBucket {
+  FIXED_OBLIGATION = 'FIXED_OBLIGATION',
+  NEEDS = 'NEEDS',
+  WANTS = 'WANTS',
+  LEAKAGE_IMPULSE = 'LEAKAGE_IMPULSE',
+  INVESTMENT = 'INVESTMENT',
+  GOAL_FUND = 'GOAL_FUND',
+  INCOME = 'INCOME',
+  TRANSFER = 'TRANSFER',
+}
+
+export enum BudgetPeriod {
+  MONTHLY = 'MONTHLY',
+  QUARTERLY = 'QUARTERLY',
+  ANNUAL = 'ANNUAL',
+}
+
+export enum BudgetAlertState {
+  ON_TRACK = 'ON_TRACK',
+  WARNING_75 = 'WARNING_75',
+  CRITICAL_90 = 'CRITICAL_90',
+  BREACHED_100 = 'BREACHED_100',
+}
+
+export enum GigStatus {
+  INVOICED = 'INVOICED',
+  PARTIAL = 'PARTIAL',
+  PAID = 'PAID',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum GoalPriority {
+  CRITICAL = 'CRITICAL',
+  HIGH = 'HIGH',
+  MEDIUM = 'MEDIUM',
+  LOW = 'LOW',
+}
+
+export enum IngestionChannel {
+  NATURAL_LANGUAGE = 'NATURAL_LANGUAGE',
+  BANK_ALERT = 'BANK_ALERT',
+  RECEIPT_IMAGE = 'RECEIPT_IMAGE',
+  VOICE_NOTE = 'VOICE_NOTE',
+}
+
+export enum IngestionStatus {
+  PENDING_REVIEW = 'PENDING_REVIEW',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  FAILED = 'FAILED',
+}
+
+export enum MemoryCategory {
+  INCOME_PATTERN = 'INCOME_PATTERN',
+  OBLIGATION = 'OBLIGATION',
+  GOAL = 'GOAL',
+  BUDGET_RULE = 'BUDGET_RULE',
+  LEAKAGE_HABIT = 'LEAKAGE_HABIT',
+  PREFERENCE = 'PREFERENCE',
+  FACT = 'FACT',
+}
+
+export enum BrainSignalType {
+  CASH_RECONCILE_DUE = 'CASH_RECONCILE_DUE',
+  BUDGET_PACE_RISK = 'BUDGET_PACE_RISK',
+  POST_GIG_SPIKE = 'POST_GIG_SPIKE',
+  LEAKAGE_DRIFT = 'LEAKAGE_DRIFT',
+  GOAL_ACCELERATION = 'GOAL_ACCELERATION',
+  UPCOMING_OBLIGATION_DUE = 'UPCOMING_OBLIGATION_DUE',
+}
+
+export enum ObligationCadence {
+  WEEKLY = 'WEEKLY',
+  MONTHLY = 'MONTHLY',
+  QUARTERLY = 'QUARTERLY',
+  ANNUAL = 'ANNUAL',
+}
+
+export enum ObligationStatus {
+  ACTIVE = 'ACTIVE',
+  PAUSED = 'PAUSED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export enum BrainSignalSeverity {
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+  CRITICAL = 'CRITICAL',
+}
+
+export enum BrainSignalStatus {
+  ACTIVE = 'ACTIVE',
+  ACCEPTED = 'ACCEPTED',
+  DISMISSED = 'DISMISSED',
+}
+
+export enum WorkspaceWidgetType {
+  NET_WORTH_HERO = 'NET_WORTH_HERO',
+  SAFE_TO_SPEND = 'SAFE_TO_SPEND',
+  OBLIGATIONS_RADAR = 'OBLIGATIONS_RADAR',
+  LEAKAGE_WATCH = 'LEAKAGE_WATCH',
+  BUDGET_PACE = 'BUDGET_PACE',
+  GOAL_TRACKER = 'GOAL_TRACKER',
+  GIG_PIPELINE = 'GIG_PIPELINE',
+  CASH_WALLET = 'CASH_WALLET',
+  ACCOUNT_BALANCES = 'ACCOUNT_BALANCES',
+  RECENT_JOURNAL = 'RECENT_JOURNAL',
+  BRAIN_SIGNALS = 'BRAIN_SIGNALS',
+  MEMORY_BANK = 'MEMORY_BANK',
+  CUSTOM_CARD = 'CUSTOM_CARD',
+  AUTOMATION_RULES = 'AUTOMATION_RULES',
+  FX_WATCH = 'FX_WATCH',
+}
+
+export function getNormalBalanceForAccountType(type: AccountType): NormalBalance {
+  switch (type) {
+    case AccountType.BANK:
+    case AccountType.CASH_WALLET:
+    case AccountType.INVESTMENT:
+    case AccountType.GOAL_SINKING_FUND:
+    case AccountType.EXPENSE_CATEGORY:
+      return NormalBalance.DEBIT;
+    case AccountType.CREDIT_CARD:
+    case AccountType.INCOME_SOURCE:
+    case AccountType.EQUITY_OPENING:
+      return NormalBalance.CREDIT;
+  }
+}
